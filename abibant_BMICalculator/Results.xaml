@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="abibant_BMICalculator.ResultsPage"
+             Title="ResultsPage">
+    <VerticalStackLayout
+        VerticalOptions="CenterAndExpand"
+        >
+        <Label
+            x:Name="BmiLabel"
+            Text=""
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand" 
+            FontSize="Large"/>
+        <Label
+            x:Name="BmiCategoryLabel"
+            Text=""
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand" />
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand"
+            >
+            <Button
+                Text="Back"
+                x:Name="Back"
+                Clicked="BackButton_Clicked"
+                Margin="5"/>
+            <Button
+                Text="Health Recommendations"
+                x:Name="Recommendations"
+                Clicked="Recommendations_Clicked"
+                Margin="5"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="abibant_BMICalculator.Recommendation"
+             Title="Recommendation">
+    <VerticalStackLayout
+        VerticalOptions="CenterAndExpand">
+        <Label 
+            x:Name="CategoryLabel"
+            Text=""
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            FontSize="Large"/>
+        <Label 
+            x:Name="RecommendationText"
+            Text=""
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            FontSize="Medium"
+            Margin="5"/>
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand"
+            >
+            <Button
+                Text="Back to Results"
+                x:Name="BackButton"
+                Clicked="BackButton_Clicked"
+                Margin="5"/>
+            <Button
+                Text="Restart"
+                x:Name="RestartButton"
+                Clicked="RestartButton_Clicked"
+                Margin="5"
+                />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

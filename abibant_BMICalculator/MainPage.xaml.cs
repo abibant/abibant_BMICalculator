@@ -53,8 +53,8 @@
                 }
                 else
                 {
-                    category = "Obesity";
-                    return "Obesity";
+                    category = "Obese";
+                    return "Obese";
                 }
             }
             else {
@@ -75,22 +75,10 @@
                 }
                 else
                 {
-                    category = "Obesity";
-                    return "Obesity";
+                    category = "Obese";
+                    return "Obese";
                 }
             }
-        }
-
-        private string GetHealthRecommendations(string category)
-        {
-            return category switch
-            {
-                "Underweight" => "- Increase calorie intake with nutrient-rich foods (e.g., nuts, lean protein, whole grains).\n" + "- Incorporate strength training to build muscle mass.\n" + "- Consult a nutritionist if needed.",
-                "Normal weight" => "- Maintain a balanced diet with proteins, healthy fats, and fiber.\n" + "- Stay physically active with at least 150 minutes of exercise per week.\n" + "- Keep regular check-ups to monitor overall health.",
-                "Overweight" => "- Reduce processed foods and focus on portion control.\n" + "- Engage in regular aerobic exercises (e.g., jogging, swimming) and strength training.\n" + "- Drink plenty of water and track your progress",
-                "Obesity" => "- Consult a doctor for personalized guidance.\n" + "- Start with low-impact exercises (e.g., walking, cycling).\n" + "- Follow a structured weight-loss meal plan and consider behavioral  therapy for lifestyle changes\n" + "- Avoid sugary drinks and maintain a consistent sleep schedule",
-                _ => "No recommendations available."
-            };
         }
 
         private void TapFemale_Tapped(object sender, TappedEventArgs e)
@@ -113,12 +101,9 @@
 
         private void BtnTap_Clicked(object sender, EventArgs e)
         {
-            string displayMessage = $"Gender: {(isMale? "Male" : "Female") + "\n" +
-                                    $"BMI: {CalculateBMI(weightInPounds, heightInInches):F1}\n" +       
-                                    $"Health Status: {DetermineBMICategory(bmi)}\n" +
-                                    $"Recommendations:\n{GetHealthRecommendations(category)}"
-                }";
-            DisplayAlert("Your calculated BMI results are:", displayMessage, "OK");
+            CalculateBMI(weightInPounds, heightInInches);
+            DetermineBMICategory(weightInPounds);
+            Navigation.PushAsync(new ResultsPage(bmi, category));
         }
 
         private void SliderHeight_ValueChanged(object sender, ValueChangedEventArgs e)
